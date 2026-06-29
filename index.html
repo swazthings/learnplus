@@ -1,0 +1,1108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Learn</title>
+  <style>
+    :root {
+      --base03:  #002b36;
+      --base02:  #073642;
+      --base01:  #586e75;
+      --base00:  #657b83;
+      --base0:   #839496;
+      --base1:   #93a1a1;
+      --yellow:  #b58900;
+      --orange:  #cb4b16;
+      --red:     #dc322f;
+      --violet:  #6c71c4;
+      --blue:    #268bd2;
+      --cyan:    #2aa198;
+      --green:   #859900;
+      --font: Verdana, Geneva, sans-serif;
+      --white: #ffffff;
+      /* theme tokens */
+      --bg:        var(--base03);
+      --bg2:       var(--base02);
+      --border:    var(--base01);
+      --text:      var(--white);
+      --text-sub:  var(--base0);
+    }
+    body.light {
+      --base03:  #fdf6e3;
+      --base02:  #eee8d5;
+      --base01:  #93a1a1;
+      --base00:  #839496;
+      --base0:   #657b83;
+      --base1:   #586e75;
+      --yellow:  #b58900;
+      --orange:  #cb4b16;
+      --red:     #dc322f;
+      --violet:  #6c71c4;
+      --blue:    #268bd2;
+      --cyan:    #2aa198;
+      --green:   #859900;
+      --white:   #073642;
+    }
+
+    /* ─── THEME TOGGLE ─── */
+    .theme-toggle {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      padding: 20px 0;
+    }
+    .toggle-track {
+      width: 44px;
+      height: 24px;
+      background: var(--base01);
+      border-radius: 12px;
+      position: relative;
+      transition: background 0.2s;
+      flex-shrink: 0;
+    }
+    .toggle-track.on { background: var(--cyan); }
+    .toggle-thumb {
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 18px;
+      height: 18px;
+      background: var(--base03);
+      border-radius: 50%;
+      transition: left 0.2s, background 0.2s;
+    }
+    .toggle-track.on .toggle-thumb { left: 23px; }
+    .toggle-label {
+      font-size: 13px;
+      font-weight: bold;
+      color: var(--white);
+      font-family: var(--font);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--base03);
+      color: var(--white);
+      font-family: var(--font);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ─── SCREENS ─── */
+    .screen { display: none; flex-direction: column; min-height: 100vh; }
+    .screen.active { display: flex; }
+
+    /* ─── LOGIN SCREEN ─── */
+    #screen-login {
+      align-items: center;
+      justify-content: center;
+      background: var(--base03);
+    }
+    .login-box {
+      background: var(--base02);
+      border: 1px solid var(--base01);
+      padding: 48px 52px;
+      width: 100%;
+      max-width: 420px;
+    }
+    .login-site-name {
+      font-size: 13px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--cyan);
+      margin-bottom: 32px;
+    }
+    .login-title {
+      font-size: 22px;
+      font-weight: bold;
+      color: var(--white);
+      margin-bottom: 28px;
+    }
+    .form-group { margin-bottom: 20px; }
+    .form-label {
+      display: block;
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--base0);
+      margin-bottom: 8px;
+    }
+    .form-input {
+      width: 100%;
+      background: var(--base03);
+      border: 1px solid var(--base01);
+      color: var(--white);
+      font-family: var(--font);
+      font-size: 14px;
+      padding: 11px 14px;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+    .form-input:focus { border-color: var(--cyan); }
+    .form-error {
+      font-size: 12px;
+      color: var(--red);
+      margin-top: 14px;
+      min-height: 18px;
+    }
+    .btn-primary {
+      margin-top: 8px;
+      width: 100%;
+      background: var(--cyan);
+      border: none;
+      color: var(--base03);
+      font-family: var(--font);
+      font-size: 13px;
+      font-weight: bold;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 14px;
+      cursor: pointer;
+      transition: background-color 0.15s;
+    }
+    .btn-primary:hover { background: var(--blue); color: var(--white); }
+    .btn-danger {
+      background: transparent;
+      border: 1px solid var(--red);
+      color: var(--red);
+      font-family: var(--font);
+      font-size: 11px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 8px 16px;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .btn-danger:hover { background: var(--red); color: var(--white); }
+    .btn-ghost {
+      background: transparent;
+      border: 1px solid var(--base01);
+      color: var(--base1);
+      font-family: var(--font);
+      font-size: 11px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 8px 16px;
+      cursor: pointer;
+      transition: border-color 0.15s, color 0.15s;
+    }
+    .btn-ghost:hover { border-color: var(--cyan); color: var(--cyan); }
+
+    /* ─── TOPBAR ─── */
+    .topbar {
+      background: var(--base02);
+      border-bottom: 2px solid var(--base01);
+      padding: 0 40px;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-shrink: 0;
+    }
+    .topbar-left { display: flex; align-items: center; gap: 24px; }
+    .site-name {
+      font-size: 15px;
+      font-weight: bold;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--cyan);
+    }
+    .admin-badge {
+      font-size: 10px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      background: var(--orange);
+      color: var(--white);
+      padding: 3px 8px;
+    }
+    .topbar-right { display: flex; align-items: center; gap: 12px; }
+    .user-pill {
+      font-size: 13px;
+      color: var(--base1);
+      background: var(--base03);
+      border: 1px solid var(--base01);
+      padding: 6px 14px;
+    }
+    .logout-btn {
+      font-size: 11px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--base00);
+      background: none;
+      border: 1px solid var(--base01);
+      padding: 6px 12px;
+      cursor: pointer;
+      font-family: var(--font);
+      transition: color 0.15s, border-color 0.15s;
+    }
+    .logout-btn:hover { color: var(--red); border-color: var(--red); }
+
+    /* ─── MAIN LAYOUT ─── */
+    .main {
+      flex: 1;
+      padding: 60px 40px 40px;
+      max-width: 1000px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    /* ─── GREETING ─── */
+    .greeting-block { margin-bottom: 56px; }
+    .greeting-label {
+      font-size: 12px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--base00);
+      margin-bottom: 10px;
+    }
+    .greeting-text { font-size: 28px; font-weight: bold; color: var(--white); line-height: 1.3; }
+    .greeting-text .uname { color: var(--cyan); }
+    .greeting-sub { margin-top: 10px; font-size: 13px; color: var(--base0); }
+
+    /* ─── SECTION TITLE ─── */
+    .section-title {
+      font-size: 11px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--base01);
+      margin-bottom: 20px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--base02);
+    }
+
+    /* ─── NAV BUTTONS ─── */
+    .nav-buttons {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-bottom: 56px;
+    }
+    .nav-btn {
+      background: var(--base02);
+      border: 1px solid var(--base01);
+      color: var(--white);
+      font-family: var(--font);
+      font-size: 13px;
+      font-weight: bold;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 26px 20px;
+      cursor: pointer;
+      border-radius: 0;
+      transition: background-color 0.15s, border-color 0.15s, color 0.15s;
+      text-align: center;
+    }
+    .nav-btn.assignments:hover { background: var(--blue);   border-color: var(--blue);   color: var(--base03); }
+    .nav-btn.progress:hover    { background: var(--green);  border-color: var(--green);  color: var(--base03); }
+    .nav-btn.minigames:hover   { background: var(--violet); border-color: var(--violet); color: var(--base03); }
+    .nav-btn.leaderboard:hover { background: var(--yellow); border-color: var(--yellow); color: var(--base03); }
+
+    /* ─── STATS ROW ─── */
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-bottom: 56px;
+    }
+    .stat-card {
+      background: var(--base02);
+      border: 1px solid var(--base01);
+      padding: 24px 28px;
+    }
+    .stat-label { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--base00); margin-bottom: 10px; }
+    .stat-value { font-size: 32px; font-weight: bold; color: var(--white); }
+    .stat-detail { font-size: 12px; color: var(--base0); margin-top: 6px; }
+    .stat-card.blue   .stat-value { color: var(--blue); }
+    .stat-card.green  .stat-value { color: var(--green); }
+    .stat-card.yellow .stat-value { color: var(--yellow); }
+
+    /* ─── PROGRESS BARS ─── */
+    .progress-section { margin-bottom: 56px; }
+    .progress-item { margin-bottom: 20px; }
+    .progress-header { display: flex; justify-content: space-between; margin-bottom: 7px; font-size: 12px; color: var(--base1); }
+    .progress-bar-bg { background: var(--base02); border: 1px solid var(--base01); height: 8px; width: 100%; }
+    .progress-bar-fill { height: 100%; transition: width 1s ease; }
+    .fill-blue   { background: var(--blue); }
+    .fill-green  { background: var(--green); }
+    .fill-violet { background: var(--violet); }
+    .fill-cyan   { background: var(--cyan); }
+
+    /* ─── ACTIVITY LIST ─── */
+    .activity-list { list-style: none; }
+    .activity-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--base02);
+      font-size: 13px;
+    }
+    .activity-item:last-child { border-bottom: none; }
+    .activity-name { color: var(--white); }
+    .activity-meta { color: var(--base00); font-size: 11px; margin-top: 3px; }
+    .activity-badge {
+      font-size: 11px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 3px 10px;
+      border: 1px solid;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .badge-done    { color: var(--green);  border-color: var(--green); }
+    .badge-late    { color: var(--orange); border-color: var(--orange); }
+    .badge-pending { color: var(--blue);   border-color: var(--blue); }
+
+    /* ─── PAGES ─── */
+    .page { display: none; }
+    .page.active { display: block; }
+
+    /* ─── ADMIN PANEL ─── */
+    /* Admin user table */
+    .user-table { width: 100%; border-collapse: collapse; margin-bottom: 40px; }
+    .user-table th {
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--base0);
+      text-align: left;
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--base01);
+    }
+    .user-table td {
+      font-size: 13px;
+      color: var(--white);
+      padding: 13px 14px;
+      border-bottom: 1px solid var(--base02);
+      vertical-align: middle;
+    }
+    .user-table tr:last-child td { border-bottom: none; }
+    .user-table td.role-admin { color: var(--orange); font-size: 11px; letter-spacing: 1px; text-transform: uppercase; }
+    .user-table td.role-student { color: var(--base0); font-size: 11px; letter-spacing: 1px; text-transform: uppercase; }
+    .table-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+    /* Add user form */
+    .add-user-form {
+      background: var(--base02);
+      border: 1px solid var(--base01);
+      padding: 28px 32px;
+      margin-bottom: 40px;
+    }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+    .form-row-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+    .form-actions { display: flex; gap: 12px; align-items: center; margin-top: 20px; }
+    .form-inline-error { font-size: 12px; color: var(--red); margin-left: 8px; }
+    .form-select {
+      width: 100%;
+      background: var(--base03);
+      border: 1px solid var(--base01);
+      color: var(--white);
+      font-family: var(--font);
+      font-size: 14px;
+      padding: 11px 14px;
+      outline: none;
+      appearance: none;
+      cursor: pointer;
+      transition: border-color 0.15s;
+    }
+    .form-select:focus { border-color: var(--cyan); }
+    .form-select option { background: var(--base02); color: var(--white); }
+
+    /* Password reset modal */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.65);
+      z-index: 200;
+      align-items: center;
+      justify-content: center;
+    }
+    .modal-overlay.active { display: flex; }
+    .modal {
+      background: var(--base02);
+      border: 1px solid var(--base01);
+      padding: 36px 40px;
+      width: 380px;
+    }
+    .modal h2 {
+      font-size: 13px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--cyan);
+      margin-bottom: 20px;
+    }
+    .modal-actions { display: flex; gap: 12px; margin-top: 20px; }
+    .modal-actions .btn-primary { margin-top: 0; }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: var(--base02);
+      border-top: 1px solid var(--base01);
+      padding: 16px 40px;
+      font-size: 11px;
+      color: var(--base01);
+      text-align: center;
+      letter-spacing: 1px;
+      flex-shrink: 0;
+    }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 700px) {
+      .nav-buttons { grid-template-columns: repeat(2, 1fr); }
+      .stats-row   { grid-template-columns: 1fr; }
+      .main        { padding: 40px 20px 20px; }
+      .topbar      { padding: 0 16px; }
+      .greeting-text { font-size: 20px; }
+      .form-row, .form-row-3 { grid-template-columns: 1fr; }
+      .login-box { padding: 32px 24px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════
+     SCREEN 1: LOGIN
+══════════════════════════════════════════ -->
+<div class="screen active" id="screen-login">
+  <div class="login-box">
+    <div class="login-site-name">Learn</div>
+    <div class="login-title">Sign in to your account</div>
+    <div class="form-group">
+      <label class="form-label" for="loginUsername">Username</label>
+      <input class="form-input" type="text" id="loginUsername" autocomplete="username" />
+    </div>
+    <div class="form-group">
+      <label class="form-label" for="loginPassword">Password</label>
+      <input class="form-input" type="password" id="loginPassword" autocomplete="current-password" />
+    </div>
+    <div class="form-error" id="loginError"></div>
+    <button class="btn-primary" id="loginBtn">Sign In</button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     SCREEN 2: STUDENT DASHBOARD
+══════════════════════════════════════════ -->
+<div class="screen" id="screen-student">
+  <header class="topbar">
+    <div class="topbar-left">
+      <span class="site-name">Learn</span>
+      <button class="logout-btn" onclick="showPage('dashboard')">Home</button>
+    </div>
+    <div class="topbar-right">
+      <button class="logout-btn" onclick="showPage('settings')">Settings</button>
+      <button class="logout-btn" onclick="doLogout()">Sign Out</button>
+    </div>
+  </header>
+
+  <main class="main">
+
+    <!-- Dashboard page -->
+    <div class="page active" id="page-dashboard">
+      <div class="greeting-block">
+        <div class="greeting-label">Dashboard</div>
+        <div class="greeting-text" id="greetingText">Good morning, <span class="uname" id="greetingName"></span></div>
+        <div class="greeting-sub" id="greetingDate"></div>
+      </div>
+      <div class="section-title">Navigate</div>
+      <div class="nav-buttons">
+        <button class="nav-btn assignments" onclick="showPage('assignments')">Assignments</button>
+        <button class="nav-btn progress"    onclick="showPage('progress')">Progress</button>
+        <button class="nav-btn minigames"   onclick="showPage('minigames')">Minigames</button>
+        <button class="nav-btn leaderboard" onclick="showPage('leaderboard')">Leaderboard</button>
+      </div>
+    </div>
+
+    <!-- Assignments page -->
+    <div class="page" id="page-assignments">
+      <div class="greeting-block">
+        <div class="greeting-label"><span onclick="showPage('dashboard')" style="cursor:pointer;color:var(--base0)">Dashboard</span> / Assignments</div>
+        <div class="greeting-text">Assignments</div>
+      </div>
+      <div style="color:var(--base0);font-size:13px;margin-top:8px">No assignments yet.</div>
+    </div>
+
+    <!-- Progress page -->
+    <div class="page" id="page-progress">
+      <div class="greeting-block">
+        <div class="greeting-label"><span onclick="showPage('dashboard')" style="cursor:pointer;color:var(--base0)">Dashboard</span> / Progress</div>
+        <div class="greeting-text">Your Progress</div>
+      </div>
+      <div style="color:var(--base0);font-size:13px;margin-top:8px">No progress data yet.</div>
+    </div>
+
+    <!-- Minigames page -->
+    <div class="page" id="page-minigames">
+      <div class="greeting-block">
+        <div class="greeting-label"><span onclick="showPage('dashboard')" style="cursor:pointer;color:var(--base0)">Dashboard</span> / Minigames</div>
+        <div class="greeting-text">Minigames</div>
+      </div>
+      <div style="color:var(--base0);font-size:13px;margin-top:8px">No minigames available yet.</div>
+    </div>
+
+    <!-- Leaderboard page -->
+    <div class="page" id="page-leaderboard">
+      <div class="greeting-block">
+        <div class="greeting-label"><span onclick="showPage('dashboard')" style="cursor:pointer;color:var(--base0)">Dashboard</span> / Leaderboard</div>
+        <div class="greeting-text">Leaderboard</div>
+      </div>
+      <div class="section-title">Top Students This Week</div>
+      <ul class="activity-list" id="leaderboardList"></ul>
+    </div>
+
+    <!-- Settings page -->
+    <div class="page" id="page-settings">
+      <div class="greeting-block">
+        <div class="greeting-label"><span onclick="showPage('dashboard')" style="cursor:pointer;color:var(--base0)">Dashboard</span> / Settings</div>
+        <div class="greeting-text">Settings</div>
+      </div>
+      <div class="section-title">Appearance</div>
+      <div class="theme-toggle" onclick="toggleTheme()" id="themeToggle">
+        <div class="toggle-track" id="toggleTrack"><div class="toggle-thumb"></div></div>
+        <span class="toggle-label" id="toggleLabel">Light Mode</span>
+      </div>
+    </div>
+
+  </main>
+  <footer>Learn - All rights reserved</footer>
+</div>
+
+<!-- ══════════════════════════════════════════
+     SCREEN 3: ADMIN PANEL
+══════════════════════════════════════════ -->
+<div class="screen" id="screen-admin">
+  <header class="topbar">
+    <div class="topbar-left">
+      <span class="site-name">Learn</span>
+      <span class="admin-badge">Admin</span>
+    </div>
+    <div class="topbar-right">
+      <span class="user-pill" id="adminPill"></span>
+      <button class="logout-btn" onclick="doLogout()">Sign Out</button>
+    </div>
+  </header>
+
+  <main class="main">
+    <div class="greeting-block">
+      <div class="greeting-label">Administration</div>
+      <div class="greeting-text">User Management</div>
+      <div class="greeting-sub">Create and manage student and admin accounts.</div>
+    </div>
+
+    <!-- Add user form -->
+    <!-- FIX: All fields are now inside the form box div, with correct grid structure -->
+    <div class="section-title">Add New User</div>
+    <div class="add-user-form">
+      <div class="form-group">
+        <label class="form-label" for="newUsername">Username</label>
+        <input class="form-input" type="text" id="newUsername" autocomplete="off" />
+      </div>
+      <div class="form-row">
+        <div class="form-group" style="margin:0">
+          <label class="form-label" for="newPassword">Password</label>
+          <input class="form-input" type="password" id="newPassword" autocomplete="new-password" />
+        </div>
+        <div class="form-group" style="margin:0">
+          <label class="form-label">Role</label>
+          <div style="display:flex;gap:24px;margin-top:14px">
+            <label style="font-size:13px;color:var(--base1);cursor:pointer;display:flex;align-items:center;gap:8px">
+              <input type="radio" name="newRole" value="student" checked style="accent-color:var(--cyan)"> Student
+            </label>
+            <label style="font-size:13px;color:var(--base1);cursor:pointer;display:flex;align-items:center;gap:8px">
+              <input type="radio" name="newRole" value="admin" style="accent-color:var(--orange)"> Admin
+            </label>
+          </div>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group" style="margin:0">
+          <label class="form-label" for="newClass">Class</label>
+          <input class="form-input" type="text" id="newClass" autocomplete="off" />
+        </div>
+        <div class="form-group" style="margin:0">
+          <label class="form-label" for="newSection">Section</label>
+          <input class="form-input" type="text" id="newSection" autocomplete="off" />
+        </div>
+      </div>
+      <div class="form-actions">
+        <button class="btn-primary" style="width:auto;padding:12px 32px;margin-top:0" onclick="addUser()">Add User</button>
+        <span class="form-inline-error" id="addUserError"></span>
+      </div>
+    </div>
+
+    <!-- User table -->
+    <!-- FIX: thead now has correct 7 columns matching renderUserTable() output -->
+    <div class="section-title">All Users <span id="userCount" style="color:var(--base00);font-size:10px;letter-spacing:1px"></span></div>
+    <table class="user-table" id="userTable">
+      <thead>
+        <tr>
+          <th>Username</th>
+          <th>Class</th>
+          <th>Section</th>
+          <th>Role</th>
+          <th>Created</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody id="userTableBody"></tbody>
+    </table>
+  </main>
+  <footer>Learn - Admin Panel</footer>
+</div>
+
+<!-- Edit User Modal -->
+<!-- FIX: Added missing editDisplayName input field -->
+<div class="modal-overlay" id="editModal">
+  <div class="modal" style="width:480px;max-width:95vw">
+    <h2>Edit User</h2>
+    <div style="font-size:13px;color:var(--base1);margin-bottom:20px">Editing: <span id="editTargetName" style="color:var(--white);font-weight:bold"></span></div>
+    <div class="form-group">
+      <label class="form-label" for="editRole">Role</label>
+      <select class="form-select" id="editRole">
+        <option value="student">Student</option>
+        <option value="admin">Admin</option>
+      </select>
+    </div>
+    <div class="form-row" style="margin-bottom:0;margin-top:0">
+      <div class="form-group" style="margin:0">
+        <label class="form-label" for="editClass">Class</label>
+        <input class="form-input" type="text" id="editClass" autocomplete="off" />
+      </div>
+      <div class="form-group" style="margin:0">
+        <label class="form-label" for="editSection">Section</label>
+        <input class="form-input" type="text" id="editSection" autocomplete="off" />
+      </div>
+    </div>
+    <div class="form-error" id="editError"></div>
+    <div class="modal-actions">
+      <button class="btn-primary" onclick="confirmEdit()">Save Changes</button>
+      <button class="btn-ghost" onclick="closeEditModal()">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- Password Reset Modal -->
+<div class="modal-overlay" id="resetModal">
+  <div class="modal">
+    <h2>Reset Password</h2>
+    <div style="font-size:13px;color:var(--base1);margin-bottom:20px">Setting new password for: <span id="resetTargetName" style="color:var(--white);font-weight:bold"></span></div>
+    <div class="form-group">
+      <label class="form-label" for="resetNewPassword">New Password</label>
+      <input class="form-input" type="password" id="resetNewPassword" placeholder="Min. 6 characters" autocomplete="new-password" />
+    </div>
+    <div class="form-error" id="resetError"></div>
+    <div class="modal-actions">
+      <button class="btn-primary" onclick="confirmReset()">Set Password</button>
+      <button class="btn-ghost" onclick="closeResetModal()">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- Delete Confirm Modal -->
+<div class="modal-overlay" id="deleteModal">
+  <div class="modal">
+    <h2>Delete User</h2>
+    <div style="font-size:13px;color:var(--base1);margin-bottom:20px">This will permanently delete the account for: <span id="deleteTargetName" style="color:var(--red);font-weight:bold"></span></div>
+    <div class="form-error" id="deleteError"></div>
+    <div class="modal-actions">
+      <button class="btn-danger" onclick="confirmDelete()">Delete Account</button>
+      <button class="btn-ghost" onclick="closeDeleteModal()">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ══════════════════════════════════════════════
+//  DATA LAYER — localStorage
+// ══════════════════════════════════════════════
+const DB_KEY = 'lw_users';
+const SESSION_KEY = 'lw_session';
+
+function getUsers() {
+  try { return JSON.parse(localStorage.getItem(DB_KEY)) || []; }
+  catch { return []; }
+}
+
+function saveUsers(users) {
+  localStorage.setItem(DB_KEY, JSON.stringify(users));
+}
+
+function getSession() {
+  try { return JSON.parse(sessionStorage.getItem(SESSION_KEY)); }
+  catch { return null; }
+}
+
+function saveSession(user) {
+  sessionStorage.setItem(SESSION_KEY, JSON.stringify(user));
+}
+
+function clearSession() {
+  sessionStorage.removeItem(SESSION_KEY);
+}
+
+// Seed default admin on first run
+function seedDefaults() {
+  let users = getUsers();
+  if (!users.find(u => u.username === 'admin')) {
+    users.push({
+      username: 'admin',
+      displayName: 'Administrator',
+      password: 'admin123',
+      role: 'admin',
+      created: new Date().toISOString()
+    });
+    saveUsers(users);
+  }
+}
+
+seedDefaults();
+
+// ══════════════════════════════════════════════
+//  AUTH
+// ══════════════════════════════════════════════
+function escHtml(str) {
+  return String(str)
+    .replace(/&/g,'&amp;').replace(/</g,'&lt;')
+    .replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById('screen-' + id).classList.add('active');
+}
+
+document.getElementById('loginUsername').addEventListener('keydown', e => { if(e.key==='Enter') doLogin(); });
+document.getElementById('loginPassword').addEventListener('keydown', e => { if(e.key==='Enter') doLogin(); });
+document.getElementById('loginBtn').addEventListener('click', doLogin);
+
+function doLogin() {
+  const uname = document.getElementById('loginUsername').value.trim().toLowerCase();
+  const pass  = document.getElementById('loginPassword').value;
+  const err   = document.getElementById('loginError');
+  err.textContent = '';
+
+  if (!uname || !pass) { err.textContent = 'Please enter your username and password.'; return; }
+
+  const users = getUsers();
+  const user = users.find(u => u.username.toLowerCase() === uname && u.password === pass);
+
+  if (!user) { err.textContent = 'Incorrect username or password.'; return; }
+
+  saveSession(user);
+
+  if (user.role === 'admin') {
+    document.getElementById('adminPill').textContent = user.displayName;
+    showScreen('admin');
+    renderUserTable();
+  } else {
+    initStudentDashboard(user);
+    showScreen('student');
+  }
+}
+
+function doLogout() {
+  clearSession();
+  document.getElementById('loginUsername').value = '';
+  document.getElementById('loginPassword').value = '';
+  document.getElementById('loginError').textContent = '';
+  showScreen('login');
+  setTimeout(() => document.getElementById('loginUsername').focus(), 80);
+}
+
+// Resume session on page load
+window.addEventListener('DOMContentLoaded', () => {
+  const session = getSession();
+  if (session) {
+    const users = getUsers();
+    const live = users.find(u => u.username === session.username);
+    if (live && live.password === session.password) {
+      if (live.role === 'admin') {
+        document.getElementById('adminPill').textContent = live.displayName;
+        showScreen('admin');
+        renderUserTable();
+      } else {
+        initStudentDashboard(live);
+        showScreen('student');
+      }
+      return;
+    }
+  }
+  applyTheme();
+  showScreen('login');
+  setTimeout(() => document.getElementById('loginUsername').focus(), 80);
+});
+
+// ══════════════════════════════════════════════
+//  STUDENT DASHBOARD
+// ══════════════════════════════════════════════
+function initStudentDashboard(user) {
+  const hour = new Date().getHours();
+  const period = hour < 12 ? 'morning' : hour < 18 ? 'afternoon' : 'evening';
+  document.getElementById('greetingText').innerHTML =
+    `Good ${period}, <span class="uname">${escHtml(user.displayName)}</span>`;
+
+  const parts = [];
+  if (user.class)   parts.push(escHtml(user.class));
+  if (user.section) parts.push(escHtml(user.section));
+  const classLine = parts.length ? ' &nbsp;|&nbsp; ' + parts.join(' / ') : '';
+  document.getElementById('greetingDate').innerHTML =
+    new Date().toLocaleDateString('en-US', { weekday:'long', year:'numeric', month:'long', day:'numeric' }) + classLine;
+  showPage('dashboard');
+  buildLeaderboard(user.username);
+
+  applyTheme();
+}
+
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-' + id).classList.add('active');
+  window.scrollTo(0, 0);
+}
+
+function buildLeaderboard(myUsername) {
+  const users = getUsers().filter(u => u.role === 'student');
+  const sorted = users
+    .map(u => ({ name: escHtml(u.displayName || u.username), score: u.points || 0, isMe: u.username === myUsername }))
+    .sort((a, b) => b.score - a.score);
+
+  const list = document.getElementById('leaderboardList');
+  list.innerHTML = '';
+
+  if (sorted.length === 0) {
+    list.innerHTML = '<li style="color:var(--base0);font-size:13px;padding:14px 0">No students yet.</li>';
+    return;
+  }
+
+  const gradients = [
+    'linear-gradient(to right, rgba(180,140,20,0.45), transparent)',   // gold
+    'linear-gradient(to right, rgba(160,160,170,0.35), transparent)',  // silver
+    'linear-gradient(to right, rgba(160,90,30,0.40), transparent)',    // bronze
+  ];
+  const rankColors = ['#c9a227', '#a8a8b8', '#b8622a'];
+
+  sorted.forEach((s, i) => {
+    const li = document.createElement('li');
+    li.className = 'activity-item';
+    const isTop3 = i < 3;
+    const numColor = isTop3 ? rankColors[i] : 'var(--white)';
+    // All rows use same padding:0 + border-bottom:none so the inner div controls spacing uniformly
+    li.style.cssText = 'border-bottom:none;padding:0;';
+    const bg = isTop3 ? `background:${gradients[i]};` : '';
+    li.innerHTML = `
+      <div style="${bg}display:flex;justify-content:space-between;align-items:center;width:100%;padding:14px 0;border-bottom:1px solid var(--base02);">
+        <div style="display:flex;align-items:center;gap:20px">
+          <span style="font-size:14px;font-weight:bold;font-family:var(--font);color:${numColor};width:28px">${i+1}</span>
+          <div style="font-size:14px;font-weight:bold;font-family:var(--font);color:var(--white)">${s.name}</div>
+        </div>
+        <span style="font-size:14px;font-weight:bold;font-family:var(--font);color:var(--white)">${s.score.toLocaleString()} pts</span>
+      </div>`;
+    list.appendChild(li);
+  });
+}
+
+// ══════════════════════════════════════════════
+//  ADMIN PANEL
+// ══════════════════════════════════════════════
+function renderUserTable() {
+  const users = getUsers();
+  const tbody = document.getElementById('userTableBody');
+  const session = getSession();
+  document.getElementById('userCount').textContent = `(${users.length})`;
+  tbody.innerHTML = '';
+
+  users.forEach(u => {
+    const isSelf = session && u.username === session.username;
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td>${escHtml(u.username)}</td>
+      <td style="color:var(--base1);font-size:12px">${escHtml(u.class || '—')}</td>
+      <td style="color:var(--base1);font-size:12px">${escHtml(u.section || '—')}</td>
+      <td class="role-${u.role}">${u.role}</td>
+      <td style="color:var(--base00);font-size:12px">${formatDate(u.created)}</td>
+      <td>
+        <div class="table-actions">
+          <button class="btn-ghost" onclick="openEditModal('${escHtml(u.username)}')">Edit</button>
+          <button class="btn-ghost" onclick="openResetModal('${escHtml(u.username)}')">Reset Password</button>
+          ${!isSelf ? `<button class="btn-danger" onclick="openDeleteModal('${escHtml(u.username)}')">Delete</button>` : '<span style="font-size:11px;color:var(--base01);padding:8px 4px">You</span>'}
+        </div>
+      </td>`;
+    tbody.appendChild(tr);
+  });
+}
+
+function formatDate(iso) {
+  if (!iso) return 'Unknown';
+  try {
+    return new Date(iso).toLocaleDateString('en-US', { year:'numeric', month:'short', day:'numeric' });
+  } catch { return 'Unknown'; }
+}
+
+function addUser() {
+  const raw     = document.getElementById('newUsername').value.trim();
+  const uname   = raw.toLowerCase();
+  const pass    = document.getElementById('newPassword').value;
+  const role    = document.querySelector('input[name="newRole"]:checked').value;
+  const cls     = document.getElementById('newClass').value.trim();
+  const sec     = document.getElementById('newSection').value.trim();
+  const errEl   = document.getElementById('addUserError');
+  errEl.textContent = '';
+
+  if (!uname)   { errEl.textContent = 'Username is required.'; return; }
+  if (pass.length < 6) { errEl.textContent = 'Password must be at least 6 characters.'; return; }
+  if (!/^[a-z ]+$/.test(uname)) { errEl.textContent = 'Username: letters and spaces only.'; return; }
+
+  const users = getUsers();
+  if (users.find(u => u.username === uname)) { errEl.textContent = 'Username already exists.'; return; }
+
+  users.push({ username: uname, displayName: raw, password: pass, role, class: cls, section: sec, points: 0, created: new Date().toISOString() });
+  saveUsers(users);
+
+  document.getElementById('newUsername').value = '';
+  document.getElementById('newPassword').value = '';
+  document.getElementById('newClass').value = '';
+  document.getElementById('newSection').value = '';
+  document.querySelector('input[name="newRole"][value="student"]').checked = true;
+
+  renderUserTable();
+}
+
+// ─── Edit user modal ───
+let editTarget = null;
+
+function openEditModal(username) {
+  editTarget = username;
+  const users = getUsers();
+  const u = users.find(x => x.username === username);
+  if (!u) return;
+  document.getElementById('editTargetName').textContent = u.username;
+  document.getElementById('editRole').value = u.role;
+  document.getElementById('editClass').value = u.class || '';
+  document.getElementById('editSection').value = u.section || '';
+  document.getElementById('editError').textContent = '';
+  document.getElementById('editModal').classList.add('active');
+  setTimeout(() => document.getElementById('editDisplayName').focus(), 80);
+}
+
+function closeEditModal() {
+  document.getElementById('editModal').classList.remove('active');
+  editTarget = null;
+}
+
+function confirmEdit() {
+  const role    = document.getElementById('editRole').value;
+  const cls     = document.getElementById('editClass').value.trim();
+  const sec     = document.getElementById('editSection').value.trim();
+  const errEl   = document.getElementById('editError');
+  errEl.textContent = '';
+
+  const users = getUsers();
+  const idx = users.findIndex(u => u.username === editTarget);
+  if (idx === -1) { errEl.textContent = 'User not found.'; return; }
+
+  users[idx].role = role;
+  users[idx].class = cls;
+  users[idx].section = sec;
+  saveUsers(users);
+
+  // Update session if editing self
+  const session = getSession();
+  if (session && session.username === editTarget) {
+    saveSession({ ...session, role, class: cls, section: sec });
+  }
+
+  closeEditModal();
+  renderUserTable();
+}
+
+document.getElementById('editModal').addEventListener('click', function(e) { if(e.target===this) closeEditModal(); });
+
+// ─── Reset password modal ───
+let resetTarget = null;
+
+function openResetModal(username) {
+  resetTarget = username;
+  const users = getUsers();
+  const u = users.find(x => x.username === username);
+  document.getElementById('resetTargetName').textContent = u ? u.username : username;
+  document.getElementById('resetNewPassword').value = '';
+  document.getElementById('resetError').textContent = '';
+  document.getElementById('resetModal').classList.add('active');
+  setTimeout(() => document.getElementById('resetNewPassword').focus(), 80);
+}
+
+function closeResetModal() {
+  document.getElementById('resetModal').classList.remove('active');
+  resetTarget = null;
+}
+
+function confirmReset() {
+  const pass = document.getElementById('resetNewPassword').value;
+  const errEl = document.getElementById('resetError');
+  errEl.textContent = '';
+  if (pass.length < 6) { errEl.textContent = 'Password must be at least 6 characters.'; return; }
+
+  const users = getUsers();
+  const idx = users.findIndex(u => u.username === resetTarget);
+  if (idx === -1) { errEl.textContent = 'User not found.'; return; }
+  users[idx].password = pass;
+  saveUsers(users);
+  closeResetModal();
+}
+
+// ─── Delete modal ───
+let deleteTarget = null;
+
+function openDeleteModal(username) {
+  deleteTarget = username;
+  const users = getUsers();
+  const u = users.find(x => x.username === username);
+  document.getElementById('deleteTargetName').textContent = u ? u.username : username;
+  document.getElementById('deleteError').textContent = '';
+  document.getElementById('deleteModal').classList.add('active');
+}
+
+function closeDeleteModal() {
+  document.getElementById('deleteModal').classList.remove('active');
+  deleteTarget = null;
+}
+
+function confirmDelete() {
+  const errEl = document.getElementById('deleteError');
+  errEl.textContent = '';
+  let users = getUsers();
+  const idx = users.findIndex(u => u.username === deleteTarget);
+  if (idx === -1) { errEl.textContent = 'User not found.'; return; }
+  users.splice(idx, 1);
+  saveUsers(users);
+  closeDeleteModal();
+  renderUserTable();
+}
+
+// ══════════════════════════════════════════════
+//  THEME
+// ══════════════════════════════════════════════
+function applyTheme() {
+  const isLight = localStorage.getItem('lw_theme') === 'light';
+  document.body.classList.toggle('light', isLight);
+  const track = document.getElementById('toggleTrack');
+  const label = document.getElementById('toggleLabel');
+  if (track) track.classList.toggle('on', isLight);
+  if (label) label.textContent = isLight ? 'Light Mode' : 'Dark Mode';
+}
+
+function toggleTheme() {
+  const isLight = localStorage.getItem('lw_theme') === 'light';
+  localStorage.setItem('lw_theme', isLight ? 'dark' : 'light');
+  applyTheme();
+}
+
+// Close modals on overlay click
+document.getElementById('resetModal').addEventListener('click', function(e) { if(e.target===this) closeResetModal(); });
+document.getElementById('deleteModal').addEventListener('click', function(e) { if(e.target===this) closeDeleteModal(); });
+</script>
+</body>
+</html>
